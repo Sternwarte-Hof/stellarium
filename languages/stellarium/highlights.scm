@@ -21,8 +21,12 @@
   "catch"
   "finally"
   "throw"
+  "debugger"
   "with"
   "new"
+  "class"
+  "extends"
+  "static"
   "delete"
   "typeof"
   "void"
@@ -48,9 +52,23 @@
 (function_expression
   name: (identifier) @function)
 
-; Method definitions
+; Method definitions. Property names stay non-lexical; computed names stay expressions.
 (method_definition
   name: (property_identifier) @function.method)
+
+(method_definition
+  name: (string) @function.method)
+
+; Classes
+(class_declaration
+  name: (identifier) @type)
+
+(class
+  name: (identifier) @type)
+
+(super) @keyword
+
+(meta_property) @keyword
 
 ; Function calls
 (call_expression
@@ -71,13 +89,75 @@
 ; Property identifiers
 (property_identifier) @property
 
-; Parameters
+; Shorthand properties are lexical references, not keys.
+(shorthand_property_identifier) @variable
+
+; Parameters. Binding positions only; a default initializer is not a parameter.
 (formal_parameters
   (identifier) @variable.parameter)
 
 (formal_parameters
-  (pattern
+  (rest_pattern
     (identifier) @variable.parameter))
+
+(formal_parameters
+  (assignment_pattern
+    left: (identifier) @variable.parameter))
+
+(formal_parameters
+  (object_pattern
+    (shorthand_property_identifier_pattern) @variable.parameter))
+
+(formal_parameters
+  (object_pattern
+    (pair_pattern
+      value: (identifier) @variable.parameter)))
+
+(formal_parameters
+  (object_pattern
+    (object_assignment_pattern
+      left: (shorthand_property_identifier_pattern) @variable.parameter)))
+
+(formal_parameters
+  (object_pattern
+    (rest_pattern
+      (identifier) @variable.parameter)))
+
+(formal_parameters
+  (array_pattern
+    (identifier) @variable.parameter))
+
+(formal_parameters
+  (array_pattern
+    (rest_pattern
+      (identifier) @variable.parameter)))
+
+(formal_parameters
+  (array_pattern
+    (assignment_pattern
+      left: (identifier) @variable.parameter)))
+
+(arrow_function
+  parameter: (identifier) @variable.parameter)
+
+; Yield, arrows, and generators
+(yield_expression
+  "yield" @keyword)
+
+(arrow_function
+  "=>" @operator)
+
+(generator_function
+  "*" @keyword)
+
+(generator_function_declaration
+  "*" @keyword)
+
+(generator_function
+  name: (identifier) @function)
+
+(generator_function_declaration
+  name: (identifier) @function)
 
 ; Variables in declarations
 (variable_declarator
@@ -87,8 +167,29 @@
 (string
   (string_fragment) @string)
 
-; Escape sequences
+; Escape sequences. Template escapes use the same capture as string escapes.
 (escape_sequence) @string.escape
+
+; Templates. Text, substitutions, and the tag stay separate. The tag is the
+; call target above, so it is not painted as template text.
+(template_string
+  (string_fragment) @string)
+
+(template_string
+  "`" @punctuation.special)
+
+(template_substitution
+  "${" @punctuation.special
+  "}" @punctuation.special)
+
+; `of` is contextual. `in` stays a keyword above.
+(for_in_statement
+  "of" @keyword)
+
+(spread_element
+  "..." @operator)
+
+(optional_chain) @operator
 
 ; Numbers
 (number) @number
@@ -141,6 +242,16 @@
 ; Special: hash-bang line
 (hash_bang_line) @comment
 
+; Array elision is the blank between adjacent commas, or a leading comma.
+; The commas are the dedicated structure; the hole has no node of its own.
+(array
+  "," @punctuation.delimiter
+  . "," @punctuation.delimiter)
+
+(array
+  "[" @punctuation.bracket
+  . "," @punctuation.delimiter)
+
 ; Labels
 (statement_identifier) @label
 
@@ -151,7 +262,9 @@
 (switch_default
   "default" @keyword)
 
-; Getter/Setter
+; Getter/Setter. These keywords are alternatives on one method.
 (method_definition
-  "get" @keyword
+  "get" @keyword)
+
+(method_definition
   "set" @keyword)

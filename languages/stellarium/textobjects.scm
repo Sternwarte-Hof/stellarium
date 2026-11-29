@@ -13,11 +13,41 @@
 
 (function_expression) @function.around
 
+(generator_function_declaration
+  name: (identifier) @function.name) @function.inside
+
+(generator_function
+  name: (identifier) @function.name) @function.inside
+
+(generator_function_declaration) @function.around
+
+(generator_function) @function.around
+
+(method_definition
+  name: (property_identifier) @function.name) @function.inside
+
+(method_definition) @function.around
+
+(class_declaration
+  name: (identifier) @class.name) @class.inside
+
+(class
+  name: (identifier) @class.name) @class.inside
+
+(class_declaration) @class.around
+
+(class) @class.around
+
+(class_body) @class.inside
+
 ; Parameters
 (formal_parameters
   (_) @parameter.inside)
 
 (formal_parameters) @parameter.around
+
+(arrow_function
+  parameter: (identifier) @parameter.inside)
 
 ; Arguments in function calls
 (arguments

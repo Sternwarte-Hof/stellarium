@@ -33,6 +33,21 @@ fn development_server_command(
     }))
 }
 
+/// Zed settings under `lsp.stellarium-lsp.settings`. A failed lookup selects no
+/// value, and the language server then keeps Portable.
+fn workspace_configuration_from_settings(
+    loaded: Result<zed::settings::LspSettings, String>,
+) -> zed::Result<Option<zed::serde_json::Value>> {
+    match loaded {
+        Ok(settings) => Ok(settings.settings),
+        Err(_) => Ok(None),
+    }
+}
+
+fn initialization_options_value() -> Option<zed::serde_json::Value> {
+    None
+}
+
 fn report_installation_failure(
     language_server_id: &zed::LanguageServerId,
     message: &str,
@@ -155,6 +170,25 @@ impl zed::Extension for StellariumExtension {
             env: vec![],
         })
     }
+
+    fn language_server_initialization_options(
+        &mut self,
+        _language_server_id: &zed::LanguageServerId,
+        _worktree: &zed::Worktree,
+    ) -> zed::Result<Option<zed::serde_json::Value>> {
+        Ok(initialization_options_value())
+    }
+
+    fn language_server_workspace_configuration(
+        &mut self,
+        _language_server_id: &zed::LanguageServerId,
+        worktree: &zed::Worktree,
+    ) -> zed::Result<Option<zed::serde_json::Value>> {
+        workspace_configuration_from_settings(zed::settings::LspSettings::for_worktree(
+            "stellarium-lsp",
+            worktree,
+        ))
+    }
 }
 
 #[cfg(test)]
@@ -196,6 +230,31 @@ mod tests {
         assert!(development_server_command(None, Some("cargo".to_string()))
             .unwrap()
             .is_none());
+    }
+
+    #[test]
+    fn settings_are_forwarded_and_a_failed_lookup_selects_nothing() {
+        let settings = zed::serde_json::json!({
+            "stellarium": { "compatibilityTarget": "qt6" }
+        });
+        let loaded = zed::settings::LspSettings {
+            binary: None,
+            initialization_options: Some(zed::serde_json::json!({ "compatibilityTarget": "qt6" })),
+            settings: Some(settings.clone()),
+        };
+        assert_eq!(
+            workspace_configuration_from_settings(Ok(loaded)).unwrap(),
+            Some(settings)
+        );
+        assert_eq!(
+            workspace_configuration_from_settings(Err("settings host is unavailable".into())).unwrap(),
+            None
+        );
+    }
+
+    #[test]
+    fn initialization_options_stay_empty() {
+        assert!(initialization_options_value().is_none());
     }
 }
 
