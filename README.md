@@ -2,7 +2,7 @@
 
 Stellarium Script language support for [Zed](https://zed.dev/), backed by the
 release-pinned `stellarium-lsp` language server and the standalone
-[`tree-sitter-stellarium`](https://github.com/fits-ki/tree-sitter-stellarium)
+[`tree-sitter-stellarium`](https://github.com/Sternwarte-Hof/tree-sitter-stellarium)
 grammar.
 
 The repository is a reviewed distribution snapshot generated from the private

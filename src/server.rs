@@ -6,10 +6,10 @@ use sha2::{Digest, Sha256};
 use zed_extension_api::{Architecture, Os};
 
 /// The release-pinned language-server version used by the Zed extension.
-pub const PINNED_SERVER_VERSION: &str = "0.2.0";
+pub const PINNED_SERVER_VERSION: &str = "0.2.1";
 
 /// The GitHub repository that publishes native server releases.
-pub const REPO: &str = "fits-ki/stellarium";
+pub const REPO: &str = "Sternwarte-Hof/stellarium";
 
 const LOCAL_PATH_ENV: &str = "STELLARIUM_LSP_PATH";
 
@@ -19,27 +19,27 @@ const LOCAL_PATH_ENV: &str = "STELLARIUM_LSP_PATH";
 const PINNED_CHECKSUMS: &[(&str, &str)] = &[
     (
         "aarch64-apple-darwin",
-        "2eb13e2e91c3ea0b6c6c46bcfe0f52a84820a33cb3bf7707cbb3518d47d37775",
+        "3736b632927ddb22fa4845fe6e9fb6495f9c5955d2e64186d8ae5ed5812207a1",
     ),
     (
         "x86_64-apple-darwin",
-        "568c62f259991fb323ed21a4d031655ec372080811faf33ce7e2c819503ea466",
+        "05ca8dfe1b04aba22d9ff7e2a28a9ea229de384a0de79b85e6e58ba6c60fdc96",
     ),
     (
         "aarch64-unknown-linux-gnu",
-        "0f462640d75b79482d60105ab0b42b4e36148cefccf8075df89951b6fcf1063b",
+        "ce5b3360ce2fcda2d1d383069f82b27e448d481b8510d57a7b2f61fe0a33afaf",
     ),
     (
         "x86_64-unknown-linux-gnu",
-        "d8e333815c903d7c277922307dd14e9233dcd5ff920ef46a27c3ae18b411ae7f",
+        "e38d973ed08618e2a4ee9a5c4ffa5bd87b73bde1887f3005b5844ab00402dc12",
     ),
     (
         "aarch64-pc-windows-msvc",
-        "2f771be450db6a859fb279a3f5a732b78e01a168d656bcc49df11648b3d82007",
+        "a3367dd0e70ca53ea36610ccfae092174b2cabfd297630306785e6e785a843f3",
     ),
     (
         "x86_64-pc-windows-msvc",
-        "0d03cd822e91914c5945c136079aaa6c99eb66814cdb6a473bad488dc6685ee6",
+        "37421fa00866855830ac21034851b349bcc5bb14b1da646518ffc7dd4e09e412",
     ),
 ];
 

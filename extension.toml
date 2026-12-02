@@ -1,16 +1,16 @@
 id = "stellarium"
 name = "Stellarium"
-version = "0.2.0"
+version = "0.2.1"
 schema_version = 1
 authors = ["Tobias Feigel <info@feigel.it>"]
 description = "Stellarium Script authoring support for Zed"
-repository = "https://github.com/fits-ki/stellarium"
+repository = "https://github.com/Sternwarte-Hof/stellarium"
 themes = []
 icon_themes = []
 languages = ["languages/stellarium"]
 
 [grammars.stellarium]
-repository = "https://github.com/fits-ki/tree-sitter-stellarium"
+repository = "https://github.com/Sternwarte-Hof/tree-sitter-stellarium"
 rev = "35adf8b498f0c3ada9e40c8f1dac025f4636bfb1"
 
 [language_servers.stellarium-lsp]
