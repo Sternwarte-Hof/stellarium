@@ -1,6 +1,6 @@
 id = "stellarium"
 name = "Stellarium"
-version = "0.2.1"
+version = "0.3.0"
 schema_version = 1
 authors = ["Tobias Feigel <info@feigel.it>"]
 description = "Stellarium Script authoring support for Zed"

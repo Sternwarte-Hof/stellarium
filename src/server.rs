@@ -19,27 +19,27 @@ const LOCAL_PATH_ENV: &str = "STELLARIUM_LSP_PATH";
 const PINNED_CHECKSUMS: &[(&str, &str)] = &[
     (
         "aarch64-apple-darwin",
-        "3736b632927ddb22fa4845fe6e9fb6495f9c5955d2e64186d8ae5ed5812207a1",
+        "18cf0950fb3d161cf67f8e341508f025d4c329ae16e3c19f83dd76bc7f356677",
     ),
     (
         "x86_64-apple-darwin",
-        "05ca8dfe1b04aba22d9ff7e2a28a9ea229de384a0de79b85e6e58ba6c60fdc96",
+        "12d23d6294cb9141653bd77db11728cb2e15431a3b0ac802f6ec685ad1b883f4",
     ),
     (
         "aarch64-unknown-linux-gnu",
-        "ce5b3360ce2fcda2d1d383069f82b27e448d481b8510d57a7b2f61fe0a33afaf",
+        "49ff22af86c6c53df93d2749037608321e5b7bf547251c5d6e48ee108ddace7f",
     ),
     (
         "x86_64-unknown-linux-gnu",
-        "e38d973ed08618e2a4ee9a5c4ffa5bd87b73bde1887f3005b5844ab00402dc12",
+        "44bbee6bf46261d242e28b620b9ca9668f121d07ef1c089d46a4bdc2f98e9c15",
     ),
     (
         "aarch64-pc-windows-msvc",
-        "a3367dd0e70ca53ea36610ccfae092174b2cabfd297630306785e6e785a843f3",
+        "75b09a21a06b3f96b5c6c3fb31efc1ecbd9733732368dfc0a001692eadd759ee",
     ),
     (
         "x86_64-pc-windows-msvc",
-        "37421fa00866855830ac21034851b349bcc5bb14b1da646518ffc7dd4e09e412",
+        "0059792423101460a7c2d6acfdd30733f7fbe16515942f0be87f617dd6fab768",
     ),
 ];
 
